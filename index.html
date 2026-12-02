@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title data-i18n="pageTitle">Phase Equilibria — Triple Point &amp; Critical Point</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-water">
+
+  <!-- Ambient Substance Background Canvas (Rain, Rising Gas, Violet Vapor) -->
+  <canvas id="bgEffectCanvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-i18n="brand">Phase Equilibria</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#overview" data-i18n="navOverview">Overview</a>
+        <a href="#states" data-i18n="navStates">States</a>
+        <a href="#explorer" data-i18n="navDiagram">Diagram</a>
+        <a href="#comparison" data-i18n="navSubstances">Substances</a>
+        <a href="#applications" data-i18n="navApplications">Real-World Applications</a>
+      </nav>
+
+      <div class="lang-toggle" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربية</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Overview -->
+    <section id="overview" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="eyebrow">Thermodynamics &amp; Phase Diagrams</span>
+          <h1 class="themed-heading" data-i18n="heroTitle">Triple Point &amp; Critical Point</h1>
+          <p class="lead" data-i18n="heroLead">
+            A <strong>triple point</strong> is the unique temperature and pressure where <strong>solid, liquid, and gas</strong> coexist in equilibrium. By contrast, the <strong>critical point</strong> marks the highest temperature and pressure where distinct liquid and gas phases can exist.
+          </p>
+
+          <div class="points-compare">
+            <div class="mini-point glow-box">
+              <strong data-i18n="tripleCardTitle">Triple Point (F = 0)</strong>
+              <p id="triple-card-desc">
+                Three-phase coexistence intersection. For pure water, it occurs at 0.01 °C (273.16 K) and 611.66 Pa.
+              </p>
+            </div>
+            <div class="mini-point glow-box">
+              <strong data-i18n="criticalCardTitle">Critical Point (Tc, Pc)</strong>
+              <p id="critical-card-desc">
+                End of the liquid–gas vaporization curve. Beyond Tc and Pc, liquid and gas densities merge into a supercritical fluid.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#explorer" class="btn btn-primary btn-wide" data-i18n="ctaExplore">Explore Phase Diagram</a>
+          </div>
+        </div>
+
+        <aside class="formula-card glow-box" aria-label="Gibbs Phase Rule">
+          <h2 class="themed-heading" data-i18n="gibbsTitle">Gibbs’ Phase Rule</h2>
+          <p data-i18n="gibbsIntro">
+            Degrees of freedom (<strong>F</strong>) for a pure component (<strong>C = 1</strong>) with <strong>P</strong> phases:
+          </p>
+          <div class="formula-box" dir="ltr">
+            F = 1 − P + 2 = 3 − P
+          </div>
+          <ul class="rule-list">
+            <li data-i18n="ruleOnePhase"><strong>1 phase (region):</strong> F = 2 (both T and P can vary independently).</li>
+            <li data-i18n="ruleTwoPhase"><strong>2 phases (curve):</strong> F = 1 (changing T fixes equilibrium P).</li>
+            <li data-i18n="ruleThreePhase"><strong>3 phases (triple point):</strong> F = 0 (completely fixed T and P).</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Characteristics of Each State in the Schematic (with Symbols) -->
+    <section id="states" class="section section-alt">
+      <div class="container">
+        <h2 class="themed-heading" data-i18n="statesTitle">Characteristics of States in the P–T Schematic</h2>
+        <p class="section-subtitle" data-i18n="statesSubtitle">
+          Each region on a pressure–temperature diagram corresponds to distinct molecular spacing, motion, and phase behavior.
+        </p>
+
+        <div class="cards-grid four-col">
+          <article class="card glow-box state-card solid-accent">
+            <div class="state-card-header">
+              <img src="assets/solid.webp" alt="" class="state-symbol" />
+              <h3 data-i18n="stateSolidTitle">Solid (Low T, Higher P)</h3>
+            </div>
+            <p data-i18n="stateSolidDesc">
+              Particles are tightly packed in a fixed lattice or rigid arrangement, vibrating around equilibrium positions with definite shape and volume.
+            </p>
+          </article>
+
+          <article class="card glow-box state-card liquid-accent">
+            <div class="state-card-header">
+              <img src="assets/liquid.webp" alt="" class="state-symbol" />
+              <h3 data-i18n="stateLiquidTitle">Liquid (Moderate T &amp; P)</h3>
+            </div>
+            <p data-i18n="stateLiquidDesc">
+              Particles stay closely packed with strong attractions but slide past one another, keeping definite volume while taking the container’s shape.
+            </p>
+          </article>
+
+          <article class="card glow-box state-card gas-accent">
+            <div class="state-card-header">
+              <img src="assets/gas-vapor.webp" alt="" class="state-symbol" />
+              <h3 data-i18n="stateGasTitle">Gas / Vapor (High T, Low P)</h3>
+            </div>
+            <p data-i18n="stateGasDesc">
+              High thermal energy overcomes attractions; particles are far apart and move rapidly, expanding to fill the container at low density.
+            </p>
+          </article>
+
+          <article class="card glow-box state-card super-accent">
+            <div class="state-card-header">
+              <h3 data-i18n="stateSuperTitle">Supercritical Fluid (Above Tc &amp; Pc)</h3>
+            </div>
+            <p data-i18n="stateSuperDesc">
+              Beyond the critical point, no boundary separates liquid and gas. It combines liquid-like density with gas-like diffusion and low viscosity.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Phase Diagram & Molecular Viewer -->
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="themed-heading" data-i18n="explorerTitle">Interactive P–T Phase Diagram</h2>
+            <p class="section-subtitle" data-i18n="explorerSubtitle">
+              Choose a substance to shift the theme and plot. Click/drag the diagram, adjust the sliders, or click a value box to type exact numbers.
+            </p>
+          </div>
+
+          <div class="substance-selector" role="group" aria-label="Select substance">
+            <button type="button" class="tab-btn active" data-substance="water" data-i18n="subWater">Water (H₂O)</button>
+            <button type="button" class="tab-btn" data-substance="co2" data-i18n="subCo2">Carbon Dioxide (CO₂)</button>
+            <button type="button" class="tab-btn" data-substance="iodine" data-i18n="subIodine">Iodine (I₂)</button>
+            <button type="button" class="tab-btn" data-substance="nitrogen" data-i18n="subNitrogen">Nitrogen (N₂)</button>
+          </div>
+        </div>
+
+        <div class="explorer-grid">
+          <!-- Left: Phase Diagram Canvas -->
+          <div class="panel glow-box">
+            <div class="panel-toolbar">
+              <span id="diagram-title" class="panel-title">Water (H₂O) — Phase Diagram</span>
+              <div class="preset-buttons">
+                <!-- Dropdown 1: Single States -->
+                <div class="state-dropdown-wrap">
+                  <button type="button" class="chip-btn dropdown-trigger" id="btn-state-menu" aria-expanded="false" aria-controls="state-menu-list">
+                    <span data-i18n="btnState">State</span> ▾
+                  </button>
+                  <div class="dropdown-menu hidden" id="state-menu-list" role="menu">
+                    <button type="button" class="dropdown-item" role="menuitem" data-target-state="solid">
+                      <img src="assets/solid.webp" alt="" class="menu-symbol" />
+                      <span data-i18n="optSolid">Solid</span>
+                    </button>
+                    <button type="button" class="dropdown-item" role="menuitem" data-target-state="liquid">
+                      <img src="assets/liquid.webp" alt="" class="menu-symbol" />
+                      <span data-i18n="optLiquid">Liquid</span>
+                    </button>
+                    <button type="button" class="dropdown-item" role="menuitem" data-target-state="gas">
+                      <img src="assets/gas-vapor.webp" alt="" class="menu-symbol" />
+                      <span data-i18n="optGas">Gas</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Dropdown 2: Double Coexisting States -->
+                <div class="state-dropdown-wrap">
+                  <button type="button" class="chip-btn dropdown-trigger" id="btn-double-menu" aria-expanded="false" aria-controls="double-menu-list">
+                    <span data-i18n="btnDoubleState">Coexistence (2 States)</span> ▾
+                  </button>
+                  <div class="dropdown-menu dropdown-menu-wide hidden" id="double-menu-list" role="menu">
+                    <button type="button" class="dropdown-item" role="menuitem" data-target-double="solid_liquid">
+                      <span class="dual-symbols">
+                        <img src="assets/solid.webp" alt="" class="menu-symbol" />
+                        <img src="assets/liquid.webp" alt="" class="menu-symbol" />
+                      </span>
+                      <span data-i18n="optSolidLiquid">Solid / Liquid</span>
+                    </button>
+                    <button type="button" class="dropdown-item" role="menuitem" data-target-double="liquid_gas">
+                      <span class="dual-symbols">
+                        <img src="assets/liquid.webp" alt="" class="menu-symbol" />
+                        <img src="assets/gas-vapor.webp" alt="" class="menu-symbol" />
+                      </span>
+                      <span data-i18n="optLiquidGas">Liquid / Gas</span>
+                    </button>
+                    <button type="button" class="dropdown-item" role="menuitem" data-target-double="solid_gas">
+                      <span class="dual-symbols">
+                        <img src="assets/solid.webp" alt="" class="menu-symbol" />
+                        <img src="assets/gas-vapor.webp" alt="" class="menu-symbol" />
+                      </span>
+                      <span data-i18n="optSolidGas">Solid / Gas</span>
+                    </button>
+                  </div>
+                </div>
+
+                <button type="button" class="chip-btn" id="btn-triple" data-i18n="btnTriple">Triple Point</button>
+                <button type="button" class="chip-btn" id="btn-critical" data-i18n="btnCritical">Critical Point</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrapper">
+              <canvas id="phaseCanvas" width="640" height="420" aria-label="Interactive Pressure-Temperature Phase Diagram"></canvas>
+            </div>
+            <p class="canvas-hint" data-i18n="canvasHint">
+              Tip: Place the marker inside any state to highlight its region, on a boundary line for two coexisting phases, or on the triple point for all three.
+            </p>
+          </div>
+
+          <!-- Right: Editable Readout Boxes, Sliders & Molecular Simulation -->
+          <div class="panel glow-box readout-panel">
+            <div class="state-badge-row">
+              <span class="readout-label" data-i18n="currentStateLabel">Current State:</span>
+              <span id="phase-badge" class="phase-badge">Triple Point (3 States)</span>
+            </div>
+
+            <div class="controls-stack" dir="ltr">
+              <!-- Temperature Box + Limits + Slider -->
+              <div class="control-box">
+                <div class="control-top">
+                  <span class="metric-label" id="temp-label">Temperature (°C)</span>
+                  <span class="metric-sub" id="temp-k">273.16 K</span>
+                </div>
+
+                <div class="editable-display-wrap" id="temp-display-wrap" title="Click to type temperature">
+                  <button type="button" class="clickable-value-btn" id="temp-value-btn">0.01 °C</button>
+                  <input
+                    type="number"
+                    step="0.1"
+                    class="direct-value-input hidden"
+                    id="temp-direct-input"
+                    aria-label="Enter temperature in Celsius"
+                  />
+                </div>
+
+                <div class="limits-bar">
+                  <span class="limit-pill min-limit">
+                    <span class="limit-tag">MIN</span> <strong id="temp-min-label">-60.0 °C</strong>
+                  </span>
+                  <span class="limit-pill max-limit">
+                    <span class="limit-tag">MAX</span> <strong id="temp-max-label">420.0 °C</strong>
+                  </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="temp-slider"
+                  class="range-slider"
+                  min="0"
+                  max="1000"
+                  value="143"
+                  aria-label="Temperature slider"
+                />
+              </div>
+
+              <!-- Pressure Box + Limits + Slider -->
+              <div class="control-box">
+                <div class="control-top">
+                  <span class="metric-label" id="press-label">Pressure (Pa)</span>
+                  <span class="metric-sub" id="press-atm">0.00604 atm</span>
+                </div>
+
+                <div class="editable-display-wrap" id="press-display-wrap" title="Click to type pressure">
+                  <button type="button" class="clickable-value-btn" id="press-value-btn">611.66 Pa</button>
+                  <input
+                    type="number"
+                    step="any"
+                    class="direct-value-input hidden"
+                    id="press-direct-input"
+                    aria-label="Enter pressure"
+                  />
+                </div>
+
+                <div class="limits-bar">
+                  <span class="limit-pill min-limit">
+                    <span class="limit-tag">MIN</span> <strong id="press-min-label">10.00 Pa</strong>
+                  </span>
+                  <span class="limit-pill max-limit">
+                    <span class="limit-tag">MAX</span> <strong id="press-max-label">39.81 MPa</strong>
+                  </span>
+                </div>
+
+                <input
+                  type="range"
+                  id="press-slider"
+                  class="range-slider"
+                  min="0"
+                  max="1000"
+                  value="364"
+                  aria-label="Pressure slider"
+                />
+              </div>
+            </div>
+
+            <div class="particle-box">
+              <div class="particle-header">
+                <span data-i18n="molecularViewLabel">Molecular-Scale View</span>
+                <span id="particle-caption" class="particle-caption">Solid + Liquid + Gas Coexisting</span>
+              </div>
+              <canvas id="particleCanvas" width="340" height="175" aria-label="Molecular motion visualization"></canvas>
+            </div>
+
+            <p id="state-description" class="state-description"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Substance Comparison Table -->
+    <section id="comparison" class="section section-alt">
+      <div class="container">
+        <h2 class="themed-heading" data-i18n="tableTitle">Triple &amp; Critical Points Across Substances</h2>
+        <p class="section-subtitle" data-i18n="tableSubtitle">
+          Comparing characteristic phase transition points across pure substances.
+        </p>
+
+        <div class="table-wrapper glow-box">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thSubstance">Substance</th>
+                <th data-i18n="thTriple">Triple Point (T, P)</th>
+                <th data-i18n="thCritical">Critical Point (Tc, Pc)</th>
+                <th data-i18n="thBehavior">Behavior at 1 atm</th>
+              </tr>
+            </thead>
+            <tbody id="substance-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Real-World Applications -->
+    <section id="applications" class="section">
+      <div class="container">
+        <h2 class="themed-heading" data-i18n="appsTitle">Real-World Applications</h2>
+        <div class="cards-grid three-col">
+          <article class="card glow-box">
+            <h3 data-i18n="app1Title">1. Thermometer Calibration Cells</h3>
+            <p data-i18n="app1Desc">
+              Pure water’s triple point (<strong>273.16 K</strong> / <strong>0.01 °C</strong>) provides a fixed, reproducible reference in sealed glass cells for calibrating high-precision thermometers.
+            </p>
+          </article>
+          <article class="card glow-box">
+            <h3 data-i18n="app2Title">2. Freeze-Drying (Lyophilization)</h3>
+            <p data-i18n="app2Desc">
+              Lowering pressure below water’s triple point (<strong>&lt; 611.66 Pa</strong>) lets frozen water sublime straight to vapor, preserving sensitive biological and food structures.
+            </p>
+          </article>
+          <article class="card glow-box">
+            <h3 data-i18n="app3Title">3. Supercritical CO₂ Extraction</h3>
+            <p data-i18n="app3Desc">
+              Above CO₂’s critical point (<strong>31.0 °C</strong>, <strong>7.38 MPa</strong>), supercritical CO₂ dissolves nonpolar compounds cleanly without toxic organic solvents.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="refTitle">References</strong>
+        <p class="ref-links">
+          <a href="https://webbook.nist.gov/chemistry/" target="_blank" rel="noopener noreferrer">NIST Chemistry WebBook (SRD 69)</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://goldbook.iupac.org/" target="_blank" rel="noopener noreferrer">IUPAC Gold Book</a>
+          <span aria-hidden="true">•</span>
+          <a href="https://global.oup.com/academic/product/atkins-physical-chemistry-9780198823346" target="_blank" rel="noopener noreferrer">Atkins’ Physical Chemistry</a>
+        </p>
+      </div>
+      <a href="#overview" class="back-top" data-i18n="backTop">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
